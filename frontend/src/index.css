@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@layer components {
+
+  .input-style {
+    @apply w-full mb-4 px-4 py-3 rounded-xl border outline-none transition
+    bg-gray-50 border-gray-300 text-gray-900;
+  }
+
+}
