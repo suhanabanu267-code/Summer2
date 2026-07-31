@@ -28,6 +28,7 @@ server.use(
       "http://localhost:5174",
       "http://localhost:5175",
       "http://localhost:5177",
+      "https://soft-sprinkles-0f7cf4.netlify.app",
     ],
     credentials: true,
   })
