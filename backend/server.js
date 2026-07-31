@@ -1,5 +1,8 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
+const passport = require("passport");
+require("./src/config/passport");
 
 const connectDB = require("./src/config/db");
 
@@ -35,6 +38,7 @@ server.use(
 );
 
 server.use(express.json());
+server.use(passport.initialize());
 
 /* ==========================================
    Health Check

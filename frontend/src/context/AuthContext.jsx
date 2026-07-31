@@ -3,6 +3,7 @@ import { createContext, useContext, useEffect, useState } from "react";
 const AuthContext = createContext();
 
 const API_URL = `${import.meta.env.VITE_API_URL}/auth`;
+const BASE_URL = import.meta.env.VITE_API_URL;
 
 export function AuthProvider({ children }) {
   const [currentUser, setCurrentUser] = useState(null);
@@ -66,8 +67,8 @@ export function AuthProvider({ children }) {
   };
 
   // Google Login
-  const loginWithGoogle = async () => {
-    throw new Error("Google Login is not implemented yet.");
+  const loginWithGoogle = () => {
+    window.location.href = `${BASE_URL}/auth/google`;
   };
 
   // Logout
@@ -81,6 +82,29 @@ export function AuthProvider({ children }) {
 
   // Keep user logged in after refresh
   useEffect(() => {
+    // Handle redirect back from Google OAuth callback
+    const params = new URLSearchParams(window.location.search);
+    const googleToken = params.get("token");
+    const googleUserStr = params.get("user");
+
+    if (googleToken && googleUserStr) {
+      try {
+        const googleUser = JSON.parse(googleUserStr);
+
+        localStorage.setItem("token", googleToken);
+        localStorage.setItem("user", JSON.stringify(googleUser));
+
+        setCurrentUser(googleUser);
+        setUserRole(googleUser.role || "user");
+
+        window.history.replaceState({}, document.title, window.location.pathname);
+        setLoading(false);
+        return;
+      } catch (err) {
+        console.error("Error handling Google Auth redirect:", err);
+      }
+    }
+
     const token = localStorage.getItem("token");
     const user = localStorage.getItem("user");
 
