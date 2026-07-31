@@ -20,8 +20,8 @@ import {
 const MovieContext = createContext();
 
 
-const PREF_API = "http://localhost:3000/movies";
-const CATALOG_API = "http://localhost:3000/catalog";
+const PREF_API = `${import.meta.env.VITE_API_URL}/movies`;
+const CATALOG_API = `${import.meta.env.VITE_API_URL}/catalog`;
 
 
 
