@@ -15,5 +15,6 @@ router.post("/", verifyToken, movieController.createMovie);
 
 
 router.patch("/:tmdbId", verifyToken, movieController.updateMovie);
+router.post("/:tmdbId/summarize", verifyToken, movieController.summarizeMovie);
 
 module.exports = router;

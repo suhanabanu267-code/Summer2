@@ -1,5 +1,6 @@
 const Movie = require("../Models/Movie");
 const AdminMovie = require("../Models/AdminMovie");
+const { generateContent } = require("../services/GeminiService");
 
 exports.getMovieCatalog = async (req, res) => {
   try {
@@ -142,5 +143,33 @@ exports.deleteMovie = async (req, res) => {
     res.status(500).json({
       error: error.message,
     });
+  }
+};
+
+exports.summarizeMovie = async (req, res) => {
+  try {
+    const movie = await Movie.findOne({
+      userId: req.user.id,
+      tmdbId: Number(req.params.tmdbId),
+    });
+
+    if (!movie) {
+      return res.status(404).json({ message: "Movie not found" });
+    }
+
+    const prompt = `
+Summarize the following task for a project report:
+- Title: ${movie.title}
+- Description: ${movie.overview}
+- Status: ${movie.status === "watching" ? "In Progress" : "Pending"}
+
+Please provide a professional 1-sentence summary of this task.
+`;
+
+    const response = await generateContent(prompt);
+    res.json({ summary: response });
+  } catch (error) {
+    console.log({ error: error.message });
+    res.status(500).json({ error: "Failed to summarize task" });
   }
 };
