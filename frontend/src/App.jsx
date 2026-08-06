@@ -5,7 +5,7 @@ import MovieDetails from "./pages/MovieDetails";
 
 import AdminLayout from "./layouts/AdminLayout";
 
-// Admin Pages
+
 import AdminDashboard from "./pages/admin/Dashboard";
 import Movies from "./pages/admin/Movies";
 import Users from "./pages/admin/Users";
@@ -16,7 +16,6 @@ import { UIProvider } from "./context/UIContext";
 
 
 
-// Protect Admin Routes
 function AdminRoute({ children }) {
   const { currentUser, userRole, loading } = useAuth();
 
@@ -44,11 +43,6 @@ function AdminRoute({ children }) {
 function AppRoutes() {
   return (
     <Routes>
-
-
-      {/* ===========================
-          USER ROUTES
-      ============================ */}
 
 
       <Route
@@ -85,14 +79,6 @@ function AppRoutes() {
         path="/movie/:id"
         element={<MovieDetails />}
       />
-
-
-
-
-      {/* ===========================
-          ADMIN ROUTES
-      ============================ */}
-
 
       <Route
         path="/admin"

@@ -18,7 +18,7 @@ function Register() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Register with Email
+
   const handleRegister = async () => {
     if (!fullName || !email || !password) {
       alert("Please fill in all fields.");
@@ -49,7 +49,7 @@ function Register() {
     }
   };
 
-  // Register with Google
+
   const handleGoogleRegister = async () => {
     try {
       setLoading(true);

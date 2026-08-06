@@ -2,14 +2,13 @@ const mongoose = require("mongoose");
 
 const AdminMovieSchema = new mongoose.Schema(
   {
-    // TMDB Movie ID
+
     tmdbId: {
       type: Number,
       required: true,
       unique: true,
     },
 
-    // Movie Information
     title: {
       type: String,
       required: true,
@@ -56,7 +55,6 @@ const AdminMovieSchema = new mongoose.Schema(
       default: "Movie",
     },
 
-    // Admin who added the movie
     createdBy: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",

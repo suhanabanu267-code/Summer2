@@ -6,9 +6,6 @@ const verifyAdmin = require("../middlewares/VerifyAdmin");
 
 const adminController = require("../Controller/adminMovieController");
 
-/* ==========================================
-   TMDB Search
-========================================== */
 
 router.get(
   "/tmdb/search",
@@ -24,20 +21,12 @@ router.get(
   adminController.getTMDBMovieDetails
 );
 
-/* ==========================================
-   Dashboard
-========================================== */
-
 router.get(
   "/dashboard",
   verifyToken,
   verifyAdmin,
   adminController.getDashboardStats
 );
-
-/* ==========================================
-   Movie Management
-========================================== */
 
 router.get(
   "/movies",
@@ -66,10 +55,6 @@ router.delete(
   verifyAdmin,
   adminController.deleteMovie
 );
-
-/* ==========================================
-   User Management
-========================================== */
 
 router.get(
   "/users",

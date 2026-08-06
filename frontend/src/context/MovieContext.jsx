@@ -172,9 +172,6 @@ export function MovieProvider({ children }) {
 
     try{
 
-
-      // TMDB movies
-
       const [
         trending,
         popular
@@ -186,11 +183,6 @@ export function MovieProvider({ children }) {
         getPopularMovies()
 
       ]);
-
-
-
-
-      // Admin added movies
 
       const catalogResponse =
         await axios.get(
@@ -213,12 +205,6 @@ export function MovieProvider({ children }) {
         ...adminMovies,
 
       ];
-
-
-
-
-
-      // remove duplicate
 
       const uniqueMovies =
         Array.from(
@@ -245,12 +231,6 @@ export function MovieProvider({ children }) {
       let finalMovies =
         uniqueMovies;
 
-
-
-
-
-      // Search
-
       if(searchTerm.trim()){
 
 
@@ -270,13 +250,6 @@ export function MovieProvider({ children }) {
           );
 
       }
-
-
-
-
-
-
-      // User preferences
 
       let preferences = {};
 
@@ -321,12 +294,6 @@ export function MovieProvider({ children }) {
 
       }
 
-
-
-
-
-
-
       const formatted =
         finalMovies.map(movie=>
 
@@ -365,13 +332,6 @@ export function MovieProvider({ children }) {
   };
 
 
-
-
-
-
-
-
-
   const savePreference =
   async(
     movie,
@@ -386,10 +346,6 @@ export function MovieProvider({ children }) {
       return;
 
     }
-
-
-
-
 
     const body = {
 
@@ -482,13 +438,6 @@ export function MovieProvider({ children }) {
   };
 
 
-
-
-
-
-
-
-
   const updateLocalMovie =
   (
     tmdbId,
@@ -542,13 +491,6 @@ export function MovieProvider({ children }) {
 
 
   };
-
-
-
-
-
-
-
 
 
   const toggleFavorite =
@@ -625,13 +567,6 @@ export function MovieProvider({ children }) {
   };
 
 
-
-
-
-
-
-
-
   const changeStatus =
   async(
     tmdbId,
@@ -704,13 +639,6 @@ export function MovieProvider({ children }) {
   };
 
 
-
-
-
-
-
-
-
   useEffect(()=>{
 
 
@@ -724,12 +652,6 @@ export function MovieProvider({ children }) {
 
 
   },[isDarkMode]);
-
-
-
-
-
-
 
 
   return (
@@ -775,11 +697,6 @@ export function MovieProvider({ children }) {
 
 
 }
-
-
-
-
-
 
 export function useMovies(){
 

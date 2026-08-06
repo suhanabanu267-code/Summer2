@@ -8,9 +8,6 @@ const tmdb = axios.create({
   baseURL: "https://api.themoviedb.org/3",
 });
 
-
-
-// Error Handler
 const handleError = (error) => {
   console.error(
     "TMDB API Error:",
@@ -20,9 +17,6 @@ const handleError = (error) => {
   throw error;
 };
 
-
-
-// Popular Movies
 export const getPopularMovies = async () => {
   try {
 
@@ -41,9 +35,6 @@ export const getPopularMovies = async () => {
   }
 };
 
-
-
-// Trending Movies
 export const getTrendingMovies = async () => {
   try {
 
@@ -61,9 +52,6 @@ export const getTrendingMovies = async () => {
   }
 };
 
-
-
-// Search Movies
 export const searchMovies = async(query)=>{
 
   if(!query.trim()) return [];
@@ -87,9 +75,6 @@ export const searchMovies = async(query)=>{
   }
 };
 
-
-
-// Genres
 export const getGenres = async()=>{
 
   try{
@@ -109,9 +94,6 @@ export const getGenres = async()=>{
   }
 };
 
-
-
-// Movie Details
 export const getMovieDetails = async(id)=>{
 
   try{
@@ -131,9 +113,6 @@ export const getMovieDetails = async(id)=>{
   }
 };
 
-
-
-// Credits
 export const getMovieCredits = async(id)=>{
 
   try{
@@ -153,9 +132,6 @@ export const getMovieCredits = async(id)=>{
   }
 };
 
-
-
-// Videos
 export const getMovieVideos = async(id)=>{
 
   try{
@@ -175,9 +151,6 @@ export const getMovieVideos = async(id)=>{
   }
 };
 
-
-
-// Similar Movies
 export const getSimilarMovies = async(id)=>{
 
   try{
@@ -198,9 +171,6 @@ export const getSimilarMovies = async(id)=>{
   }
 };
 
-
-
-// Image URL
 export const getImageUrl = (
   path,
   size="w500"

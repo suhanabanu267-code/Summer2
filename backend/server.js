@@ -6,24 +6,19 @@ require("./src/config/passport");
 
 const connectDB = require("./src/config/db");
 
-// Routes
 const AuthRoutes = require("./src/Routes/AuthRoutes");
 const movieRoutes = require("./src/Routes/movieRoutes");
 const adminRoutes = require("./src/Routes/adminRoutes");
 const catalogRoutes = require("./src/Routes/catalogRoutes");
 
-// Middleware
 const verifyToken = require("./src/middlewares/VerifyToken");
 
-// Create Express App
+
 const server = express();
 
 const PORT = process.env.PORT || 3000;
 
 server.set("trust proxy", 1);
-/* ==========================================
-   Middleware
-========================================== */
 
 server.use(
   cors({
@@ -41,35 +36,22 @@ server.use(
 server.use(express.json());
 server.use(passport.initialize());
 
-/* ==========================================
-   Health Check
-========================================== */
-
 server.get("/", (req, res) => {
   res.status(200).json({
     message: "Movie Server is running",
   });
 });
 
-/* ==========================================
-   Routes
-========================================== */
-
-// Authentication
 server.use("/auth", AuthRoutes);
 
-// Public Movie Catalog
 server.use("/catalog", catalogRoutes);
 
-// User Movie Preferences (Protected)
+
 server.use("/movies", verifyToken, movieRoutes);
 
-// Admin Routes (Protected inside routes)
+
 server.use("/admin", adminRoutes);
 
-/* ==========================================
-   Start Server
-========================================== */
 
 connectDB()
   .then(() => {

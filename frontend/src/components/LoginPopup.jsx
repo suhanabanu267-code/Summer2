@@ -61,9 +61,6 @@ function LoginPopup({ isDarkMode, onClose }) {
         );
       }
 
-
-
-      // REGISTER
       if (isRegister) {
 
         if (!form.name) {
@@ -108,10 +105,6 @@ function LoginPopup({ isDarkMode, onClose }) {
         return;
       }
 
-
-
-
-      // LOGIN
       const userRole = await login(
         form.email,
         form.password
@@ -122,9 +115,6 @@ function LoginPopup({ isDarkMode, onClose }) {
       resetForm();
       onClose();
 
-
-
-      // REDIRECT BASED ON ROLE
 
       if (userRole === "admin") {
         navigate("/admin");

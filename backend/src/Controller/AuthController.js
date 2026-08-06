@@ -2,7 +2,6 @@ const User = require("../Models/UserModel");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
-// Register User
 exports.registerUser = async (req, res) => {
   try {
     const {
@@ -14,7 +13,6 @@ exports.registerUser = async (req, res) => {
       accept_terms,
     } = req.body;
 
-    // Validation
     if (
       !first_name ||
       !last_name ||
@@ -73,7 +71,6 @@ exports.registerUser = async (req, res) => {
   }
 };
 
-// Login User
 exports.loginUser = async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -100,11 +97,9 @@ exports.loginUser = async (req, res) => {
       });
     }
 
-    // Update last login time (for Admin Panel)
     user.lastLogin = new Date();
     await user.save();
 
-    // Generate JWT Token
     const token = jwt.sign(
       {
         id: user._id,

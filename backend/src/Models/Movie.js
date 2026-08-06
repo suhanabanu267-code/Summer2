@@ -2,20 +2,20 @@ const mongoose = require("mongoose");
 
 const MovieSchema = new mongoose.Schema(
   {
-    // Logged-in User
+    
     userId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: "User",
       required: true,
     },
 
-    // TMDB Movie ID
+   
     tmdbId: {
       type: Number,
       required: true,
     },
 
-    // Movie Information
+
     title: {
       type: String,
       required: true,
@@ -61,7 +61,6 @@ const MovieSchema = new mongoose.Schema(
       default: "Movie",
     },
 
-    // User Preferences
     status: {
       type: String,
       enum: ["watchlist", "watching"],
@@ -89,7 +88,6 @@ const MovieSchema = new mongoose.Schema(
   }
 );
 
-// One user can save one movie only once
 MovieSchema.index(
   {
     userId: 1,

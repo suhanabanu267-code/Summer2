@@ -6,11 +6,6 @@ const {
   getMovieDetails,
 } = require("../services/tmdbService");
 
-
-/* ==========================================
-   Dashboard Statistics
-========================================== */
-
 exports.getDashboardStats = async (req, res) => {
   try {
 
@@ -60,13 +55,6 @@ exports.getDashboardStats = async (req, res) => {
   }
 };
 
-
-
-
-/* ==========================================
-   Search Movies From TMDB
-========================================== */
-
 exports.searchTMDBMovies = async(req,res)=>{
 
   try{
@@ -101,13 +89,6 @@ exports.searchTMDBMovies = async(req,res)=>{
 };
 
 
-
-
-
-/* ==========================================
-   Get TMDB Movie Details
-========================================== */
-
 exports.getTMDBMovieDetails = async(req,res)=>{
 
   try{
@@ -130,14 +111,6 @@ exports.getTMDBMovieDetails = async(req,res)=>{
   }
 
 };
-
-
-
-
-
-/* ==========================================
-   Get All Admin Movies
-========================================== */
 
 exports.getAllMovies = async(req,res)=>{
 
@@ -163,14 +136,6 @@ exports.getAllMovies = async(req,res)=>{
   }
 
 };
-
-
-
-
-
-/* ==========================================
-   Add Movie
-========================================== */
 
 exports.addMovie = async(req,res)=>{
 
@@ -252,14 +217,6 @@ exports.addMovie = async(req,res)=>{
 
 };
 
-
-
-
-
-/* ==========================================
-   Update Movie
-========================================== */
-
 exports.updateMovie = async(req,res)=>{
 
   try{
@@ -305,14 +262,6 @@ exports.updateMovie = async(req,res)=>{
 
 };
 
-
-
-
-
-/* ==========================================
-   Delete Movie
-========================================== */
-
 exports.deleteMovie = async(req,res)=>{
 
   try{
@@ -351,13 +300,6 @@ exports.deleteMovie = async(req,res)=>{
 
 };
 
-
-
-
-
-/* ==========================================
-   Get All Users
-========================================== */
 
 exports.getAllUsers = async(req,res)=>{
 

@@ -14,7 +14,7 @@ passport.use(
         let user = await UserModel.findOne({ googleId: profile.id });
 
         if (!user) {
-          // Avoid duplicate accounts if the email already registered normally
+          
           user = await UserModel.findOne({ email: profile.emails[0].value });
 
           if (user) {

@@ -1,10 +1,6 @@
 const Movie = require("../Models/Movie");
 const AdminMovie = require("../Models/AdminMovie");
 
-/* ==========================================
-   PUBLIC MOVIE CATALOG
-========================================== */
-
 exports.getMovieCatalog = async (req, res) => {
   try {
     const movies = await AdminMovie.find().sort({
@@ -20,10 +16,6 @@ exports.getMovieCatalog = async (req, res) => {
   }
 };
 
-/* ==========================================
-   GET ALL USER MOVIE PREFERENCES
-========================================== */
-
 exports.getAllMovies = async (req, res) => {
   try {
     const movies = await Movie.find({
@@ -37,10 +29,6 @@ exports.getAllMovies = async (req, res) => {
     });
   }
 };
-
-/* ==========================================
-   GET ONE USER MOVIE PREFERENCE
-========================================== */
 
 exports.getMovieById = async (req, res) => {
   try {
@@ -62,10 +50,6 @@ exports.getMovieById = async (req, res) => {
     });
   }
 };
-
-/* ==========================================
-   CREATE USER MOVIE PREFERENCE
-========================================== */
 
 exports.createMovie = async (req, res) => {
   try {
@@ -120,10 +104,6 @@ exports.createMovie = async (req, res) => {
   }
 };
 
-/* ==========================================
-   UPDATE USER MOVIE PREFERENCE
-========================================== */
-
 exports.updateMovie = async (req, res) => {
   try {
     const movie = await Movie.findOneAndUpdate(
@@ -147,10 +127,6 @@ exports.updateMovie = async (req, res) => {
     });
   }
 };
-
-/* ==========================================
-   DELETE USER MOVIE PREFERENCE
-========================================== */
 
 exports.deleteMovie = async (req, res) => {
   try {

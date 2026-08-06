@@ -40,7 +40,7 @@ const UserSchema = new mongoose.Schema(
       default: "user",
     },
 
-    // NEW: Used by the Admin Panel
+
     lastLogin: {
       type: Date,
       default: null,

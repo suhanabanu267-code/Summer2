@@ -10,7 +10,7 @@ export function AuthProvider({ children }) {
   const [userRole, setUserRole] = useState("user");
   const [loading, setLoading] = useState(true);
 
-  // Register
+ 
   const register = async (name, email, password) => {
     const [first_name, ...last] = name.trim().split(" ");
 
@@ -38,7 +38,7 @@ export function AuthProvider({ children }) {
     return "user";
   };
 
-  // Login
+
   const login = async (email, password) => {
     const response = await fetch(`${API_URL}/login`, {
       method: "POST",
@@ -66,12 +66,12 @@ export function AuthProvider({ children }) {
     return data.user.role;
   };
 
-  // Google Login
+  
   const loginWithGoogle = () => {
     window.location.href = `${BASE_URL}/auth/google`;
   };
 
-  // Logout
+  
   const logout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
@@ -80,9 +80,9 @@ export function AuthProvider({ children }) {
     setUserRole("user");
   };
 
-  // Keep user logged in after refresh
+
   useEffect(() => {
-    // Handle redirect back from Google OAuth callback
+    
     const params = new URLSearchParams(window.location.search);
     const googleToken = params.get("token");
     const googleUserStr = params.get("user");

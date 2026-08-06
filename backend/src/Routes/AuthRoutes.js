@@ -5,25 +5,21 @@ const jwt = require("jsonwebtoken");
 
 const AuthController = require("../Controller/AuthController");
 
-// Register
 router.post(
   "/register",
   AuthController.registerUser
 );
 
-// Login
 router.post(
   "/login",
   AuthController.loginUser
 );
 
-// Google OAuth - trigger login
 router.get(
   "/google",
   passport.authenticate("google", { scope: ["profile", "email"], session: false })
 );
 
-// Google OAuth - callback
 router.get(
   "/google/callback",
   passport.authenticate("google", { failureRedirect: "/login", session: false }),
