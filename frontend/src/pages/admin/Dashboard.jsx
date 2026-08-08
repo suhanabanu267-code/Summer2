@@ -94,9 +94,20 @@ function Dashboard() {
 
   return (
     <div className="p-8">
-      <h1 className="text-4xl font-bold mb-8">
-        Admin Dashboard
-      </h1>
+      <div className="inline-flex items-center gap-4 px-6 py-3 rounded-2xl shadow-md bg-white mb-8">
+        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#3C83F6] to-[#735DFF] flex items-center justify-center">
+          <FaFilm className="text-white text-xl" />
+        </div>
+
+        <div>
+          <h1 className="text-2xl font-bold text-[#37107A]">
+            Admin Dashboard
+          </h1>
+          <p className="text-sm text-gray-500">
+            Overview & Stats
+          </p>
+        </div>
+      </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-5 gap-6">
         {cards.map((card) => (

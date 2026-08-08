@@ -1,3 +1,4 @@
+import axios from "axios";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
@@ -37,6 +38,8 @@ function MovieDetails() {
   const [credits, setCredits] = useState({});
   const [videos, setVideos] = useState([]);
   const [similarMovies, setSimilarMovies] = useState([]);
+  const [summary, setSummary] = useState("");
+  const [summarizing, setSummarizing] = useState(false);
 
   useEffect(() => {
     loadMovie();
@@ -44,23 +47,18 @@ function MovieDetails() {
 
   const loadMovie = async () => {
     try {
-      const [
-        details,
-        creditData,
-        videoData,
-        similarData,
-      ] = await Promise.all([
-        getMovieDetails(id),
-        getMovieCredits(id),
-        getMovieVideos(id),
-        getSimilarMovies(id),
-      ]);
+      const [details, creditData, videoData, similarData] =
+        await Promise.all([
+          getMovieDetails(id),
+          getMovieCredits(id),
+          getMovieVideos(id),
+          getSimilarMovies(id),
+        ]);
 
       setMovie(details);
       setCredits(creditData);
       setVideos(videoData);
       setSimilarMovies(similarData);
-
     } catch (error) {
       console.log(error);
     }
@@ -74,45 +72,53 @@ function MovieDetails() {
     );
   }
 
-  const savedMovie = movies.find(
-    (m) => m.tmdbId === Number(id)
-  );
+  const handleSummarize = async () => {
+    setSummarizing(true);
+    try {
+      const res = await axios.post(
+        `${import.meta.env.VITE_API_URL}/movies/${id}/summarize`,
+        {},
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token")}`,
+          },
+        }
+      );
+      setSummary(res.data.summary.replace(/\*\*/g, "").replace(/\*/g, ""));
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setSummarizing(false);
+    }
+  };
 
-  const director =
-    credits.crew?.find(
-      (person) => person.job === "Director"
-    );
+  const savedMovie = movies.find((m) => m.tmdbId === Number(id));
+
+  const director = credits.crew?.find(
+    (person) => person.job === "Director"
+  );
 
   const cast = credits.cast?.slice(0, 8) || [];
 
   const trailer = videos.find(
     (video) =>
       video.site === "YouTube" &&
-      (video.type === "Trailer" ||
-        video.type === "Teaser")
+      (video.type === "Trailer" || video.type === "Teaser")
   );
 
-  const money = (value) =>
-    value
-      ? `$${value.toLocaleString()}`
-      : "N/A";
+  const money = (value) => (value ? `$${value.toLocaleString()}` : "N/A");
 
   return (
     <div
       className={`min-h-screen ${
-        isDarkMode
-          ? "bg-[#111827]"
-          : "bg-[#EEF4FF]"
+        isDarkMode ? "bg-[#111827]" : "bg-[#EEF4FF]"
       }`}
     >
       {/* Backdrop */}
 
       <div className="relative h-[450px]">
         <img
-          src={getImageUrl(
-            movie.backdrop_path,
-            "original"
-          )}
+          src={getImageUrl(movie.backdrop_path, "original")}
           alt={movie.title}
           className="w-full h-full object-cover"
         />
@@ -130,9 +136,7 @@ function MovieDetails() {
       <div className="max-w-7xl mx-auto px-6 -mt-36 relative z-10">
         <div
           className={`rounded-3xl overflow-hidden shadow-2xl ${
-            isDarkMode
-              ? "bg-[#1F2937]"
-              : "bg-white"
+            isDarkMode ? "bg-[#1F2937]" : "bg-white"
           }`}
         >
           <div className="grid md:grid-cols-3">
@@ -151,9 +155,7 @@ function MovieDetails() {
             <div className="md:col-span-2 p-8">
               <h1
                 className={`text-5xl font-bold ${
-                  isDarkMode
-                    ? "text-white"
-                    : "text-[#32256F]"
+                  isDarkMode ? "text-white" : "text-[#32256F]"
                 }`}
               >
                 {movie.title}
@@ -165,18 +167,17 @@ function MovieDetails() {
                   {movie.vote_average?.toFixed(1)}
                 </span>
 
-                <span>
-                  📅 {movie.release_date}
-                </span>
+                <span>📅 {movie.release_date}</span>
 
                 <span className="flex items-center gap-2">
                   <FaClock />
                   {movie.runtime || "N/A"} min
                 </span>
               </div>
-                            {/* Genres */}
 
-                            <div className="flex flex-wrap gap-3 mt-6">
+              {/* Genres */}
+
+              <div className="flex flex-wrap gap-3 mt-6">
                 {movie.genres?.map((genre) => (
                   <span
                     key={genre.id}
@@ -191,9 +192,7 @@ function MovieDetails() {
 
               <p
                 className={`mt-8 leading-8 ${
-                  isDarkMode
-                    ? "text-gray-300"
-                    : "text-gray-700"
+                  isDarkMode ? "text-gray-300" : "text-gray-700"
                 }`}
               >
                 {movie.overview}
@@ -203,8 +202,7 @@ function MovieDetails() {
 
               <div className="mt-8 space-y-3">
                 <p>
-                  <b>Director:</b>{" "}
-                  {director?.name || "Unknown"}
+                  <b>Director:</b> {director?.name || "Unknown"}
                 </p>
 
                 <p>
@@ -213,13 +211,11 @@ function MovieDetails() {
                 </p>
 
                 <p>
-                  <b>Budget:</b>{" "}
-                  {money(movie.budget)}
+                  <b>Budget:</b> {money(movie.budget)}
                 </p>
 
                 <p>
-                  <b>Revenue:</b>{" "}
-                  {money(movie.revenue)}
+                  <b>Revenue:</b> {money(movie.revenue)}
                 </p>
               </div>
 
@@ -228,28 +224,16 @@ function MovieDetails() {
               <div className="flex flex-wrap gap-4 mt-10">
                 <button
                   disabled={!savedMovie}
-                  onClick={() =>
-                    toggleFavorite(savedMovie.tmdbId)
-                  }
+                  onClick={() => toggleFavorite(savedMovie.tmdbId)}
                   className="px-6 py-3 bg-red-500 text-white rounded-xl flex items-center gap-2 disabled:opacity-50"
                 >
-                  {savedMovie?.favorite ? (
-                    <FaHeart />
-                  ) : (
-                    <FaRegHeart />
-                  )}
-
+                  {savedMovie?.favorite ? <FaHeart /> : <FaRegHeart />}
                   Favorite
                 </button>
 
                 <button
                   disabled={!savedMovie}
-                  onClick={() =>
-                    changeStatus(
-                      savedMovie.tmdbId,
-                      "watchlist"
-                    )
-                  }
+                  onClick={() => changeStatus(savedMovie.tmdbId, "watchlist")}
                   className="px-6 py-3 bg-blue-500 text-white rounded-xl disabled:opacity-50"
                 >
                   Watchlist
@@ -257,12 +241,7 @@ function MovieDetails() {
 
                 <button
                   disabled={!savedMovie}
-                  onClick={() =>
-                    changeStatus(
-                      savedMovie.tmdbId,
-                      "watching"
-                    )
-                  }
+                  onClick={() => changeStatus(savedMovie.tmdbId, "watching")}
                   className="px-6 py-3 bg-green-500 text-white rounded-xl disabled:opacity-50"
                 >
                   Watching
@@ -279,7 +258,41 @@ function MovieDetails() {
                     Trailer
                   </a>
                 )}
+
+                <button
+                  disabled={!savedMovie || summarizing}
+                  onClick={handleSummarize}
+                  className="px-6 py-3 bg-indigo-600 text-white rounded-xl disabled:opacity-50"
+                >
+                  {summarizing ? "Summarizing..." : "AI Summary"}
+                </button>
               </div>
+
+              {summary && (
+                <div
+                  className={`mt-6 p-5 rounded-2xl border-l-4 border-indigo-500 flex gap-3 ${
+                    isDarkMode ? "bg-indigo-500/10" : "bg-indigo-50"
+                  }`}
+                >
+                  <span className="text-2xl leading-none">✨</span>
+                  <div>
+                    <p
+                      className={`text-xs font-bold uppercase tracking-wide mb-1 ${
+                        isDarkMode ? "text-indigo-300" : "text-indigo-600"
+                      }`}
+                    >
+                      AI Summary
+                    </p>
+                    <p
+                      className={`italic leading-7 ${
+                        isDarkMode ? "text-gray-300" : "text-gray-700"
+                      }`}
+                    >
+                      {summary}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -289,9 +302,7 @@ function MovieDetails() {
         <div className="mt-14">
           <h2
             className={`text-3xl font-bold ${
-              isDarkMode
-                ? "text-white"
-                : "text-[#32256F]"
+              isDarkMode ? "text-white" : "text-[#32256F]"
             }`}
           >
             Cast
@@ -302,9 +313,7 @@ function MovieDetails() {
               <div
                 key={actor.id}
                 className={`rounded-2xl overflow-hidden shadow-lg ${
-                  isDarkMode
-                    ? "bg-[#1F2937]"
-                    : "bg-white"
+                  isDarkMode ? "bg-[#1F2937]" : "bg-white"
                 }`}
               >
                 <img
@@ -316,9 +325,7 @@ function MovieDetails() {
                 <div className="p-4">
                   <h3
                     className={`font-bold ${
-                      isDarkMode
-                        ? "text-white"
-                        : "text-black"
+                      isDarkMode ? "text-white" : "text-black"
                     }`}
                   >
                     {actor.name}
@@ -338,48 +345,33 @@ function MovieDetails() {
         <div className="mt-16 pb-10">
           <h2
             className={`text-3xl font-bold ${
-              isDarkMode
-                ? "text-white"
-                : "text-[#32256F]"
+              isDarkMode ? "text-white" : "text-[#32256F]"
             }`}
           >
             Similar Movies
           </h2>
 
           <div className="flex gap-6 overflow-x-auto mt-8 pb-5">
-            {similarMovies
-              .slice(0, 10)
-              .map((item) => (
-                <MovieCard
-                  key={item.id}
-                  movie={{
-                    id: item.id,
-                    tmdbId: item.id,
-                    title: item.title,
-                    name: item.title,
-                    poster: getImageUrl(
-                      item.poster_path
-                    ),
-                    backdrop: getImageUrl(
-                      item.backdrop_path,
-                      "original"
-                    ),
-                    overview: item.overview,
-                    desc: item.overview,
-                    year:
-                      item.release_date?.split(
-                        "-"
-                      )[0] || "",
-                    rating:
-                      item.vote_average?.toFixed(
-                        1
-                      ) || "0",
-                    genre: "Movie",
-                    favorite: false,
-                    status: null,
-                  }}
-                />
-              ))}
+            {similarMovies.slice(0, 10).map((item) => (
+              <MovieCard
+                key={item.id}
+                movie={{
+                  id: item.id,
+                  tmdbId: item.id,
+                  title: item.title,
+                  name: item.title,
+                  poster: getImageUrl(item.poster_path),
+                  backdrop: getImageUrl(item.backdrop_path, "original"),
+                  overview: item.overview,
+                  desc: item.overview,
+                  year: item.release_date?.split("-")[0] || "",
+                  rating: item.vote_average?.toFixed(1) || "0",
+                  genre: "Movie",
+                  favorite: false,
+                  status: null,
+                }}
+              />
+            ))}
           </div>
         </div>
       </div>
